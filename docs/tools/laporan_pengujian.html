@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Laporan Metode dan Hasil Pengujian</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; color: #1f2937; line-height: 1.45; }
+h1 { font-size: 20pt; color: #5b3a1e; margin: 0 0 4px; }
+h2 { font-size: 13.5pt; color: #5b3a1e; border-bottom: 2px solid #e8d9c8; padding-bottom: 3px; margin: 18px 0 8px; page-break-after: avoid; }
+h3 { font-size: 11pt; color: #374151; margin: 12px 0 4px; page-break-after: avoid; }
+.sub { color: #6b7280; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #f3ece4; text-align: left; padding: 4px 6px; border: 1px solid #e5d8c9; }
+td { padding: 4px 6px; border: 1px solid #ece4da; vertical-align: top; }
+.tag { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 8pt; font-weight: 600; white-space: nowrap; }
+.auto { background: #dbeafe; color: #1e40af; } .sim { background: #ede9fe; color: #5b21b6; }
+.man { background: #fef3c7; color: #92400e; } .mix { background: #dcfce7; color: #166534; }
+.ok { color: #15803d; font-weight: 600; } .bad { color: #b91c1c; font-weight: 600; } .mid { color: #b45309; font-weight: 600; }
+.box { border: 1px solid #e5d8c9; background: #fbf8f4; border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+.note { font-size: 8.5pt; color: #6b7280; }
+code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f3f4f6; padding: 0 3px; border-radius: 3px; }
+.pb { page-break-before: always; }
+ol, ul { margin: 4px 0 6px 18px; padding: 0; } li { margin: 2px 0; }
+.legend span { margin-right: 10px; }
+</style></head><body>
+
+<h1>Metode dan Hasil Pengujian Sistem</h1>
+<div class="sub">Sistem personalisasi layanan kafe berbasis <i>person tracking</i> dan <i>face recognition</i> (Arduino UNO Q · Raspberry Pi 5 · Kafe CRM)<br>
+Pengujian otomatis dijalankan ulang 2 Desember 2026 · uji lab 28 November – 2 Desember 2026</div>
+
+<div class="box legend"><b>Cara pengujian:</b>
+<span class="tag auto">Program</span> dijalankan otomatis oleh skrip/tes, tanpa orang
+<span class="tag sim">Simulasi</span> program membuat ribuan situasi buatan
+<span class="tag man">Manual</span> dicoba satu per satu oleh orang
+<span class="tag mix">Manual + program</span> dilakukan orang, direkam, lalu dinilai dengan program dan pemeriksaan video</div>
+
+<h2>1. Ringkasan semua pengujian</h2>
+<table>
+<tr><th style="width:22%">Pengujian</th><th style="width:13%">Cara</th><th style="width:22%">Alat</th><th>Hasil</th></tr>
+<tr><td>Unit test Raspberry Pi</td><td><span class="tag auto">Program</span></td><td>pytest</td><td class="ok">253 lulus, 1 dilewati</td></tr>
+<tr><td>Unit test Arduino UNO Q</td><td><span class="tag auto">Program</span></td><td>pytest</td><td class="ok">14 lulus</td></tr>
+<tr><td>Unit test website</td><td><span class="tag auto">Program</span></td><td>Vitest + TypeScript</td><td class="ok">19 lulus</td></tr>
+<tr><td>Uji integrasi UNO Q → Pi → database</td><td><span class="tag auto">Program</span></td><td>skrip Python + video rekaman</td><td class="ok">21/21 lulus</td></tr>
+<tr><td>Akurasi wajah pada dataset</td><td><span class="tag auto">Program</span></td><td><code>evaluate.py</code>, 20 orang × 10 foto</td><td class="ok">Rank-1 100 %, FAR 0 %, FRR 1,14 %, EER 1,89 %</td></tr>
+<tr><td>Simulasi asosiasi wajah → badan</td><td><span class="tag sim">Simulasi</span></td><td><code>simulate_association.py</code>, 2.000 pasangan</td><td class="ok">benar 81,2–99,1 %, salah ≤ 0,2 %</td></tr>
+<tr><td>Simulasi nama di keramaian</td><td><span class="tag sim">Simulasi</span></td><td><code>simulate_crowd_identity.py</code></td><td class="ok">3 orang: 96,8–98,1 % benar</td></tr>
+<tr><td>Rekaman toko asli (±7 orang)</td><td><span class="tag mix">Program + visual</span></td><td>video CCTV toko</td><td class="ok">0 nama lompat ke orang lain</td></tr>
+<tr><td>Uji black-box website</td><td><span class="tag man">Manual</span></td><td>38 kasus, Excel</td><td class="mid">menyusul</td></tr>
+<tr><td>Uji lab berbasis skenario</td><td><span class="tag mix">Manual + program</span></td><td>5 orang, OBS, log perangkat, database</td><td class="ok">semua modul diuji; temuan di bagian 4</td></tr>
+<tr><td>System Usability Scale (SUS)</td><td><span class="tag man">Manual</span></td><td>kuesioner 10 butir</td><td class="mid">menyusul</td></tr>
+<tr><td>Evaluasi rekomendasi offline</td><td><span class="tag auto">Program</span></td><td><code>evaluate_recommender.py</code> (dari ekspor transaksi)</td><td class="mid">n = 4: HitRate@3 CF 0/4, terlaris 1/4 (data dirancang; lihat 3.3)</td></tr>
+</table>
+
+<h2>2. Pengujian otomatis (program)</h2>
+
+<h3>2.1 Unit test</h3>
+<p>Unit test menguji bagian kecil kode secara terpisah dengan masukan buatan. Tidak butuh kamera atau orang: program memberi situasi (misalnya "dua badan berdiri di titik kasir, satu wajah dikenali") lalu memeriksa keputusan sistem sama dengan yang seharusnya. Semua tes dijalankan ulang setiap ada perubahan kode.</p>
+<table>
+<tr><th style="width:18%">Bagian</th><th style="width:9%">Jumlah</th><th>Yang diuji</th></tr>
+<tr><td>Raspberry Pi<br><span class="note">21 file</span></td><td>253 + 1 dilewati</td><td>
+<ul><li>asosiasi wajah → badan: ambang peluang 0,85, aturan dua event, kapan kasir ditanya</li>
+<li>nama ikut badan, pulih setelah tertutup, ikut pindah kamera (ReID), tidak pindah ke orang yang salah</li>
+<li>titik kasir, area staf, geometri kamera wajah, koreksi nama oleh wajah</li>
+<li>pasang/lepas nama manual, "Bukan staf", siklus kunjungan (buka, tutup, sambung)</li>
+<li>penerima event wajah (token, ukuran data), antrean kunjungan, sumber kamera, tampilan siaran</li>
+<li>19 situasi skenario uji lab yang disimulasikan langsung di kode</li></ul></td></tr>
+<tr><td>Arduino UNO Q<br><span class="note">1 file</span></td><td>14</td><td>gerbang mutu wajah (jauh, gelap, samping), aturan keputusan (ambang, margin, voting), vault template wajah terenkripsi, posisi wajah, pendaftaran, penulisan log</td></tr>
+<tr><td>Website<br><span class="note">4 file</span></td><td>19</td><td>
+<ul><li><b>rekomendasi</b>: panel kasir menampilkan daftar yang persis sama dengan tabel panduan uji (3 skenario, termasuk 4 pelanggan yang dipakai di uji lab), memakai kode rekomendasi yang sebenarnya</li>
+<li>sapaan kasir (baru, kembali, setia), data tata letak kamera, status dan perintah perangkat</li></ul></td></tr>
+</table>
+
+<h3>2.2 Uji integrasi</h3>
+<p>Menjalankan ketiga bagian sekaligus di laptop (UNO Q dan Pi dari kode aslinya, database sungguhan), dengan video rekaman sebagai pengganti kamera. Yang diperiksa (21 butir): sinyal online perangkat, tampilan lokal untuk merekam, siaran WebSocket dengan token, event wajah sampai nama menempel otomatis di badan, kunjungan dan batas waktunya (kedua sisi), log, serta reset dan ekspor SQL. <span class="ok">21/21 lulus.</span></p>
+
+<h3>2.3 Evaluasi dan simulasi</h3>
+<table>
+<tr><th style="width:22%">Pengujian</th><th style="width:30%">Cara</th><th>Hasil</th></tr>
+<tr><td>Akurasi wajah</td><td>Dataset 20 orang × 10 foto; verifikasi 1:1 dan identifikasi 1:N terbuka; aturan keputusan perangkat dijalankan pada 4.000 sesi</td><td>EER 1,89 %; pada ambang 0,40: Rank-1 100 %, FAR 0,00 %, FRR 1,14 % (setelah voting 0,07 %); 0 % salah orang dan 0 % orang asing diterima pada 4.000 sesi</td></tr>
+<tr><td>Jarak wajah</td><td>Wajah diperkecil + derau/kompresi untuk meniru jarak jauh</td><td>Lebar wajah 48 px (±1,6 m): skor pemilik ≥ 0,58 pada 95 % percobaan; skor orang lain maks 0,38</td></tr>
+<tr><td>Asosiasi dua orang di kasir</td><td>2.000 pasangan buatan dengan derau posisi kecil/sedang/besar</td><td>Benar otomatis 99,1 / 92,5 / 81,2 %; salah pasang 0 / 0 / 0,2 %; sisanya kasir ditanya</td></tr>
+<tr><td>Nama di keramaian</td><td>Monte Carlo 20 × 2 menit; tracker sengaja menukar ID saat orang saling menutupi</td><td>3 orang 96,8–98,1 % benar (salah setelah berpisah 0,15 %); 5 orang 86–89 %; 7 orang 74–79 %</td></tr>
+<tr><td>Rekaman toko asli</td><td>Video CCTV toko ramai (±7 orang), versi lama vs baru, diperiksa visual</td><td>Lama nama menempel pelanggan 1: 10 % → 59 %; 0 nama lompat ke orang lain</td></tr>
+</table>
+
+<div class="pb"></div>
+<h2>3. Pengujian dengan orang</h2>
+
+<h3>3.1 Uji black-box website <span class="tag man">Manual</span></h3>
+<p>38 kasus uji fungsi website (masuk, kasir, pelanggan, menu, transaksi, kunjungan, perangkat, tata letak, hak akses). Setiap kasus dicoba satu per satu di website: masukan diketik, hasil dibandingkan dengan yang diharapkan, lalu ditandai Lulus/Gagal di <code>PENGUJIAN_BLACKBOX.xlsx</code>. <span class="mid">Hasil menyusul.</span></p>
+
+<h3>3.2 Uji lab berbasis skenario <span class="tag mix">Manual + program</span></h3>
+<div class="box">
+<b>Yang dilakukan:</b> sistem dipasang di ruang uji (2 kamera area di Raspberry Pi, kamera wajah di Arduino UNO Q, website di internet). Peneliti dan 4 peserta (P1–P4) memerankan pelanggan mengikuti skenario per modul (A pendaftaran, R rekomendasi, B wajah, C pelacakan, D pindah kamera, E asosiasi, F kunjungan, G tamu, H kamera website, I gangguan, J privasi). Setiap fungsi diuji terpisah dan berulang.<br>
+<b>Waktu:</b> 28/11 pagi (P1–P4, sesi ramai) dan malam, 29/11 malam s.d. 30/11 dini hari, 2/12 dini hari (ulang H2, I1). Mode uji: batas "kembali" 1 menit, cadangan 2 menit.<br>
+<b>Bukti yang dikumpulkan otomatis:</b> rekaman layar (website + tampilan tiga kamera dengan jam perangkat), log keputusan wajah UNO Q (<code>decisions.csv</code>), log kejadian Pi (<code>events.csv</code>, <code>metrics.csv</code>), ekspor database, rekaman layar HP (modul H, I).
+</div>
+<b>Cara menilai (tanpa mencatat manual dan tanpa memakai suara rekaman):</b>
+<ol>
+<li>Log disusun menjadi garis waktu per menit; setiap keputusan wajah dipecah menjadi "percobaan" (dipisah jeda tanpa wajah).</li>
+<li>Untuk setiap kejadian, program mengambil cuplikan video pada detik yang sama dan menyusunnya menjadi lembar kontak (kotak hijau = badan bernama, biru = tanpa nama).</li>
+<li>Setiap kejadian diperiksa visual: siapa orangnya, apakah nama menempel ke badan yang benar, keluar lewat pintu atau tidak.</li>
+<li>Hanya kejadian di dalam jendela skenario yang terekam yang dihitung.</li>
+<li>Video dipotong per skenario (51 klip) beserta peta jamnya sebagai bukti.</li>
+<li>Latensi ujung ke ujung diukur dari video: saat wajah pertama layak (dari <code>decisions.csv</code>) sampai nama tampil di panel Kasir (18 kunjungan modul R).</li>
+</ol>
+
+<h3>3.3 Hasil uji lab</h3>
+<table>
+<tr><th style="width:18%">Modul</th><th>Hasil</th></tr>
+<tr><td>A · Pendaftaran</td><td class="ok">7 pendaftaran 3,3–13,7 dtk (≤ 20 dtk); tanpa persetujuan ditolak; terlalu jauh dan dua wajah ditangani; nama langsung menempel</td></tr>
+<tr><td>R · Rekomendasi</td><td><span class="ok">20/20 transaksi sesuai hitungan tangan; strategi Terlaris → CF → "Coba yang baru" dan sapaan berganti tepat waktu.</span> <span class="mid">Evaluasi offline (4 pelanggan): HitRate@3 CF 0/4, terlaris 1/4; "Coba yang baru" novelty 3,88 bit, keragaman 0,83. Transaksi terakhir memang dirancang dari "Coba yang baru", jadi angka ini hanya membuktikan metode berjalan; daftar hasil skrip sama persis dengan hitungan tangan.</span></td></tr>
+<tr><td>B1 · Akurasi wajah</td><td class="ok">5 orang, 69 percobaan: benar 100 %, salah orang 0, keputusan maks 2,6 dtk</td></tr>
+<tr><td>B2 · Orang asing</td><td class="ok">±36 percobaan: 0 salah terima</td></tr>
+<tr><td>B3–B10 · Kondisi sulit</td><td><span class="ok">gelap/terang/cahaya belakang/samping, jarak, topi, kacamata hitam, masker: 0 salah orang; masker tetap dikenali.</span> <span class="bad">Foto wajah di HP diterima.</span></td></tr>
+<tr><td>C · Pelacakan</td><td><span class="ok">nama pulih setelah tertutup 26/26; jumlah orang tepat (selisih 0); staf ditandai ±4 dtk; 0 ganti ID pada 22 kunjungan normal.</span> <span class="mid">Saat ramai 2,8 ganti ID / orang / 5 mnt (target ≤ 1).</span></td></tr>
+<tr><td>D · Pindah kamera</td><td><span class="ok">±90 % (target 80 %); ganti jaket tetap bernama; langsung ke area 2 terlacak tanpa nama.</span> <span class="mid">Arah area 2 → 1 lebih lemah (10/12).</span></td></tr>
+<tr><td>E · Asosiasi</td><td class="ok">nama otomatis di badan yang benar 82/83 (98,8 %); kasir ditanya hanya bila ambigu; tanpa titik kamera wajah kasir ditanya; pasang/lepas manual dan "Bukan staf" bekerja</td></tr>
+<tr><td>F · Kunjungan</td><td><span class="ok">jam keluar ≤ ±1 dtk; hilang &gt; 15 dtk ditutup lalu disambung; kembali &lt; 1 mnt = kunjungan sama.</span> <span class="bad">Alasan keluar benar 77 % (target 90 %).</span></td></tr>
+<tr><td>G6 · Tamu</td><td class="ok">orang tak dikenali → "Belum terdaftar" → transaksi Tamu</td></tr>
+<tr><td>H · Kamera website</td><td><span class="ok">Langsung 11–12 fps, hemat data 6 fps, dua penonton lancar, kembali setelah pindah halaman.</span> <span class="ok">Jeda gambar (H2) ±0,2–0,3 dtk di tampilan lokal.</span> <span class="bad">Setelah tunnel diganti tidak kembali ke "Langsung" ±3 mnt.</span></td></tr>
+<tr><td>I · Gangguan</td><td><span class="ok">Pi mati: kamera wajah tetap bekerja, kunjungan ditutup website; Pi, UNO Q, kabel kamera pulih sendiri.</span> <span class="ok">Internet putus ±70 dtk (I1): wajah tetap dikenali, data masuk dengan jam aslinya setelah tersambung, tidak ada yang hilang.</span></td></tr>
+<tr><td>J · Privasi</td><td class="ok">data wajah dihapus → tidak dikenali ±20 dtk kemudian; akun kasir tidak bisa membuka halaman pemilik</td></tr>
+<tr><td>Perangkat</td><td><span class="ok">suhu Pi maks 74,9 °C (&lt; 80 °C), stabil ±3 jam tanpa memori naik; UNO Q ±11 fps; latensi wajah → panel Kasir median ±1,9 dtk.</span> <span class="mid">Pelacakan Pi 3–4 fps per kamera di semua sesi; 3 dari 18 kunjungan &gt; 3 dtk (maks ±4,4 dtk).</span></td></tr>
+</table>
+
+<h3>3.4 System Usability Scale <span class="tag man">Manual</span></h3>
+<p>Responden mencoba tugas di halaman Kasir (dan Pemilik), lalu mengisi kuesioner SUS 10 butir (<code>KUESIONER_SUS.pdf</code>). Skor dihitung otomatis di <code>HASIL_SUS.xlsx</code> (target ≥ 68). <span class="mid">Menyusul.</span></p>
+
+<div class="pb"></div>
+<h2>4. Temuan</h2>
+
+<h3>4.1 Bug yang ditemukan dan sudah diperbaiki</h3>
+<table>
+<tr><th style="width:24%">Bug</th><th style="width:18%">Ditemukan lewat</th><th>Penjelasan dan perbaikan</th></tr>
+<tr><td>Pelanggan ganda saat mendaftar</td><td>uji lab (A, 28/11)</td><td>Tombol "Lanjut ambil wajah" bisa ditekan berkali-kali saat sistem masih memproses → tercipta pelanggan duplikat. Perbaikan: tombol dikunci selama proses (<code>EnrollDialog.tsx</code>).</td></tr>
+<tr><td>Pi tampil Offline setelah database direset</td><td>persiapan uji lab</td><td>Antrean kunjungan Pi masih berisi kunjungan pelanggan yang sudah dihapus; database menolaknya, Pi mencoba ulang terus sehingga sinyal online ikut tertahan. Perbaikan: kunjungan untuk pelanggan yang sudah tidak ada dibuang (<code>crm_sync.py</code>, + tes).</td></tr>
+<tr><td>Badan tidak bisa jadi staf setelah nama manual dilepas</td><td>uji lab (C7, 29/11)</td><td>Pemasangan nama manual memberi pengecualian "bukan staf" yang tidak dicabut saat nama dilepas. Perbaikan: pengecualian ikut dicabut; keputusan "Bukan staf" kasir tetap berlaku (<code>associator.py</code>, + 2 tes).</td></tr>
+<tr><td>Status dan sinyal awal Pi</td><td>uji integrasi</td><td>Status diminta sebelum modul siap dan penerima wajah kadang menolak koneksi; diperbaiki (<code>cafe_pi.py</code>, <code>face_receiver.py</code>).</td></tr>
+<tr><td>Nama lompat ke orang lain di keramaian</td><td>rekaman toko asli</td><td>Tracker menghidupkan nomor orang yang tertutup pada orang lain jauh dari posisinya; diperbaiki, 0 lompat setelahnya.</td></tr>
+</table>
+
+<h3>4.2 Hasil lebih baik dari perkiraan</h3>
+<ul>
+<li>Masker dan kacamata hitam tetap dikenali (perkiraan awal: tidak dikenali), tanpa salah orang.</li>
+<li>Ganti jaket tidak memutus identitas antar kamera.</li>
+<li>Saat ragu, sistem memilih bertanya atau menghapus label daripada menempelkan nama orang lain.</li>
+</ul>
+
+<h3>4.3 Kelemahan yang belum diperbaiki</h3>
+<table>
+<tr><th style="width:26%">Kelemahan</th><th>Penyebab</th><th style="width:30%">Usulan perbaikan</th></tr>
+<tr><td>Alasan keluar benar 77 %</td><td>Orang yang membuka/menutup pintu berdiri di depan area pintu dan tertutup daun pintu sebelum kakinya masuk area</td><td>Perluas area pintu di Tata Letak; pintu terbuka/tirai</td></tr>
+<tr><td>Kembali &lt; 1 mnt kadang menjadi kunjungan baru</td><td>Batas waktu dihitung saat wajah dikenali di kasir, bukan saat masuk kembali (fungsi <code>get_or_create_visit</code>)</td><td>Bandingkan dengan jam masuk badan; kamera wajah di pintu</td></tr>
+<tr><td>Nama sempat menempel ke orang lain 2–13 dtk</td><td>Dua orang bertukar tempat di kasir dalam ±1 dtk, atau berpakaian mirip; pelacakan hanya 3–4 fps</td><td>Alur satu arah dan antre dari samping; akselerator AI</td></tr>
+<tr><td>Arah area 2 → 1 lebih lemah</td><td>Orang terlihat dari belakang/tepi gambar dan sedikit frame di pita</td><td>Lorong pita yang dilewati satu-satu, terlihat jelas di kedua kamera</td></tr>
+<tr><td>Foto wajah di HP diterima</td><td>Belum ada deteksi wajah palsu (liveness)</td><td>Tambah presentation attack detection</td></tr>
+<tr><td>Website tidak kembali ke siaran langsung</td><td>Alamat tunnel acak berganti setelah putus</td><td>Tunnel bernama dengan alamat tetap</td></tr>
+<tr><td>Pelacakan 3–4 fps per kamera</td><td>Deteksi dan ReID di CPU, dua kamera bergantian, ditambah encode siaran</td><td>Akselerator (mis. Hailo), resolusi deteksi lebih kecil, satu Pi per kamera</td></tr>
+<tr><td>Siaran lewat hotspot HP tidak stabil</td><td>Jaringan hotspot; mematikan data seluler memutus jaringan lokal ±16 dtk</td><td>Router khusus</td></tr>
+<tr><td>UNO Q berpindah ke Wi-Fi lain yang tersimpan</td><td>Setelah uji I1 (2/12) UNO Q kemungkinan pindah ke Wi-Fi rumah yang tersimpan (lingkungan uji, bukan kelemahan sistem; I1 tidak terpengaruh)</td><td>Saat pemasangan, simpan hanya jaringan kafe di perangkat</td></tr>
+</table>
+
+<h2>5. Cara mengulang</h2>
+<table>
+<tr><th style="width:28%">Pengujian</th><th>Perintah / langkah</th></tr>
+<tr><td>Unit test Raspberry Pi</td><td><code>cd DEPLOY\RaspberryPi5</code> → <code>python -m pytest tests -q</code></td></tr>
+<tr><td>Unit test UNO Q</td><td><code>cd cafe_facerec</code> → <code>python -m pytest tests -q</code></td></tr>
+<tr><td>Unit test website</td><td><code>cd cafe-crm\frontend</code> → <code>npx vitest run</code></td></tr>
+<tr><td>Uji integrasi</td><td><code>cd DEPLOY\integration_test</code> → <code>python run_integration.py --cafe-video … --face-video …</code></td></tr>
+<tr><td>Akurasi wajah</td><td><code>cd cafe_facerec</code> → <code>python scripts/evaluate.py</code></td></tr>
+<tr><td>Simulasi asosiasi / keramaian</td><td><code>cd DEPLOY\RaspberryPi5</code> → <code>python scripts/simulate_association.py</code>, <code>python scripts/simulate_crowd_identity.py</code></td></tr>
+<tr><td>Uji lab</td><td>Ikuti <code>SKENARIO_PENGUJIAN_VISUAL_v4.pdf</code>; rekam dengan OBS; ekspor <code>export_hasil_uji.sql</code> dan CSV perangkat</td></tr>
+<tr><td>Penilaian uji lab</td><td><code>D:\UjiTA\alat_evaluasi\</code>: <code>episodes.py</code> (kejadian wajah), <code>epsheet.py</code>, <code>koreksi.py</code>, <code>keluar.py</code>, <code>sheet.py</code> (lembar kontak), <code>potong.py</code> (klip per skenario)</td></tr>
+<tr><td>Black-box, SUS</td><td>Isi <code>PENGUJIAN_BLACKBOX.xlsx</code> dan <code>HASIL_SUS.xlsx</code></td></tr>
+</table>
+<p class="note">Rincian per kode skenario, jam, dan bukti: <code>docs/EVALUASI_UJI_2026-11-28.md</code>. Klip per skenario dan peta jam: <code>D:\UjiTA\Klip_per_skenario\</code>.</p>
+
+</body></html>

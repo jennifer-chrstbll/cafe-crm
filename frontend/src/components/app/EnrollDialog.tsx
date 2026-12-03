@@ -30,21 +30,25 @@ export function EnrollDialog({ open, onOpenChange, existing, onDone }: {
   const [error, setError] = useState<string | null>(null);
   const [customerId, setCustomerId] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  // Guards against double clicks: each extra click would create another customer + enrollment request.
+  const [submitting, setSubmitting] = useState(false);
   const poll = useRef<ReturnType<typeof setInterval> | null>(null);
   const { data: settings } = useApi<AppSettings>(open ? "/settings" : null);
 
   useEffect(() => {
     if (open) {
       setStep("form"); setName(existing?.name ?? ""); setPhone(""); setConsent(false);
-      setError(null); setCustomerId(existing?.customer_id ?? null);
+      setError(null); setCustomerId(existing?.customer_id ?? null); setSubmitting(false);
     }
     return () => { if (poll.current) clearInterval(poll.current); };
   }, [open, existing]);
 
   async function start() {
+    if (submitting) return;
     setError(null);
     if (!existing && !customerId && !name.trim()) return setError("Nama pelanggan wajib diisi.");
     if (!consent) return setError("Persetujuan pelanggan diperlukan.");
+    setSubmitting(true);
     try {
       const r = await api.post<{ request_id: string; customer_id: string }>("/enrollment", {
         consent: true, customer_id: customerId ?? undefined, name: name.trim(), phone_number: phone.trim() || undefined,
@@ -66,6 +70,8 @@ export function EnrollDialog({ open, onOpenChange, existing, onDone }: {
       }, 1000);
     } catch (e) {
       setError(errorMessage(e));
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -111,7 +117,7 @@ export function EnrollDialog({ open, onOpenChange, existing, onDone }: {
               <span className="text-sm font-medium">Pelanggan berusia 18+ dan menyetujui penyimpanan data wajah.</span>
             </label>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" size="xl" className="w-full" disabled={!consent}>
+            <Button type="submit" size="xl" className="w-full" disabled={!consent || submitting}>
               <ScanFace /> Lanjut ambil wajah
             </Button>
           </form>

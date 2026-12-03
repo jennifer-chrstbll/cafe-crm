@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import api, { errorMessage } from "@/services/api";
+import { isOnline, RECONNECTED_EVENT, subscribeConnectivity } from "@/lib/connectivity";
 
 interface Options {
   /** Poll every N ms (paused while the tab is hidden or the device is offline). */
@@ -41,14 +42,10 @@ export function invalidateApi(prefix = "") {
   for (const k of [...cache.keys()]) if (k.startsWith(prefix)) cache.delete(k);
 }
 
-const subscribeOnline = (cb: () => void) => {
-  window.addEventListener("online", cb);
-  window.addEventListener("offline", cb);
-  return () => { window.removeEventListener("online", cb); window.removeEventListener("offline", cb); };
-};
-/** true while the browser has a network connection. */
+/** true while the browser has a network AND the server answers (see lib/connectivity.ts:
+ *  navigator.onLine alone stays true on laptops with a virtual network adapter). */
 export function useOnline() {
-  return useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
+  return useSyncExternalStore(subscribeConnectivity, isOnline, () => true);
 }
 
 export function useApi<T>(path: string | null, { interval, enabled = true }: Options = {}) {
@@ -103,7 +100,8 @@ export function useApi<T>(path: string | null, { interval, enabled = true }: Opt
     let timer: ReturnType<typeof setTimeout>;
     let stop = false;
     const tick = async () => {
-      if (document.visibilityState === "visible" && navigator.onLine) await load(true);
+      // While offline the connectivity probe checks the server; data reloads on RECONNECTED_EVENT.
+      if (document.visibilityState === "visible" && isOnline()) await load(true);
       if (stop) return;
       const wait = failures.current ? Math.min(60_000, interval * 2 ** Math.min(failures.current, 5)) : interval;
       timer = setTimeout(tick, wait);
@@ -113,11 +111,13 @@ export function useApi<T>(path: string | null, { interval, enabled = true }: Opt
     const onOnline = () => { failures.current = 0; load(true); };
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("online", onOnline);
+    window.addEventListener(RECONNECTED_EVENT, onOnline);
     return () => {
       stop = true;
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("online", onOnline);
+      window.removeEventListener(RECONNECTED_EVENT, onOnline);
     };
   }, [interval, path, enabled, load]);
 

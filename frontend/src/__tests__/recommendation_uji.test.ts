@@ -10,6 +10,8 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import fixture from "./fixtures/rekomendasi_uji.json";
+import fixtureDua from "./fixtures/rekomendasi_uji_dua.json";
+import fixtureEmpat from "./fixtures/rekomendasi_uji_empat.json";
 
 const GUEST = "00000000-0000-0000-0000-000000000001";
 const MENU: [string, string, number][] = [
@@ -73,14 +75,13 @@ type Step = {
   round: number; who: string; customer: string; tx?: number; loyal?: boolean; strategy?: string;
   favorites?: [string, number][]; rec?: [string, number, string][]; discover?: [string, number, string][];
   order: [string, number][];
+  /** shown only if the panel already counts >= 5 visits at this point (visits from other modules count) */
+  discover_if_loyal?: [string, number, string][];
 };
 
-describe("rekomendasi pada skenario uji (Putaran 1-5)", () => {
-  beforeEach(() => { state.orders = []; state.tx = new Map(); });
-
-  it("panel Kasir menampilkan persis daftar di panduan uji", async () => {
+async function play(steps: Step[]) {
     const { recommendFor } = await import("@/lib/server/recommendation");
-    for (const s of (fixture as { steps: Step[] }).steps) {
+    for (const s of steps) {
       const cust = s.customer === "GUEST" ? GUEST : s.customer;
       if (s.rec) {
         const r = await recommendFor(cust, 3, !!s.loyal);
@@ -92,11 +93,35 @@ describe("rekomendasi pada skenario uji (Putaran 1-5)", () => {
         expect(r.discover.map((x) => x.reason), where).toEqual(s.discover!.map((x) => x[2]));
         expect(r.favorites.map((f) => [f.name, f.qty]), where).toEqual(s.favorites);
       }
+      if (s.discover_if_loyal) {
+        const r = await recommendFor(cust, 3, true);
+        expect(r.discover.map((x) => [x.name, x.reason]), `R${s.round} ${s.who} (setia)`)
+          .toEqual(s.discover_if_loyal.map((x) => [x[0], x[2]]));
+      }
       for (const [menu, qty] of s.order) {
         state.clock += 1000;
         state.orders.push({ customer: cust, menu, qty, at: new Date(state.clock).toISOString() });
       }
       state.tx.set(cust, (state.tx.get(cust) ?? 0) + 1);
     }
+}
+
+describe("rekomendasi pada skenario uji", () => {
+  beforeEach(() => { state.orders = []; state.tx = new Map(); });
+
+  it("Putaran 1-5 (P1-P3 + S1): panel Kasir menampilkan persis daftar di panduan uji v3", async () => {
+    await play((fixture as { steps: Step[] }).steps);
+  });
+
+  // Panduan v4, modul R: hanya 2 pelanggan (P1, P2), 5 transaksi masing-masing. Dengan 2 pelanggan,
+  // menu yang hanya dibeli satu orang mendapat skor CF yang sama; urutannya menurut nama menu.
+  it("Modul R (2 orang): panel Kasir menampilkan persis daftar di panduan uji v4", async () => {
+    await play((fixtureDua as { steps: Step[] }).steps);
+  });
+
+  // Panduan v4, modul R (hari 2): 4 pelanggan dalam 2 kelompok selera (P1, P2 kopi; P3, P4 non-kopi),
+  // dengan menu "jembatan" (Americano, Chocolate) yang dibeli P2 dan P4 supaya skor CF tidak seri.
+  it("Modul R (4 orang): panel Kasir menampilkan persis daftar di panduan uji v4", async () => {
+    await play((fixtureEmpat as { steps: Step[] }).steps);
   });
 });

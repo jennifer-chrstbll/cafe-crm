@@ -16,7 +16,7 @@ kecuali disebut lain.
 | BB-07 | Pelanggan | No HP ganda | no HP yang sudah dipakai | Ditolak dengan pesan | | |
 | BB-08 | Daftar wajah | Tanpa persetujuan | tidak centang persetujuan | Tombol daftar tidak bisa / ditolak | | |
 | BB-09 | Daftar wajah | Normal | centang persetujuan, hadap kamera | "Wajah tersimpan", status wajah terdaftar | | |
-| BB-10 | Daftar wajah | Wajah sudah terdaftar | daftarkan wajah orang yang sama sebagai pelanggan lain | Ditolak: "sudah terdaftar sebagai …" | | |
+| BB-10 | Daftar wajah | Wajah sudah terdaftar | daftarkan wajah orang yang sama sebagai pelanggan lain | Ditolak: "… sudah terdaftar atas nama …" | | |
 | BB-11 | Hapus data | Hak dihapus | hapus pelanggan | Data wajah ikut terhapus, tidak dikenali lagi | | |
 | BB-12 | Kasir | Pelanggan dikenali | berdiri di depan kamera wajah | Panel pelanggan muncul otomatis (nama, sapaan, favorit, rekomendasi) | | |
 | BB-13 | Kasir | Tamu | pilih "Tamu" | Transaksi tanpa nama | | |

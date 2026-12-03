@@ -1,0 +1,1002 @@
+{
+ "steps": [
+  {
+   "round": 1,
+   "who": "P1",
+   "customer": "P1",
+   "tx": 0,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [],
+   "rec": [
+    [
+     "Americano",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Cafe Latte",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Cappuccino",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Cappuccino",
+     1
+    ],
+    [
+     "Croissant",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 1,
+   "who": "P2",
+   "customer": "P2",
+   "tx": 0,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [],
+   "rec": [
+    [
+     "Cappuccino",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Croissant",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Americano",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Cappuccino",
+     1
+    ],
+    [
+     "Tiramisu",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 1,
+   "who": "P3",
+   "customer": "P3",
+   "tx": 0,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [],
+   "rec": [
+    [
+     "Cappuccino",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Croissant",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Tiramisu",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Matcha Latte",
+     1
+    ],
+    [
+     "Cheesecake",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 1,
+   "who": "P4",
+   "customer": "P4",
+   "tx": 0,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [],
+   "rec": [
+    [
+     "Cappuccino",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Cheesecake",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Croissant",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Matcha Latte",
+     1
+    ],
+    [
+     "Chicken Sandwich",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 2,
+   "who": "P1",
+   "customer": "P1",
+   "tx": 1,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [
+    [
+     "Cappuccino",
+     1
+    ],
+    [
+     "Croissant",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Matcha Latte",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Cheesecake",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Chicken Sandwich",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Cappuccino",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 2,
+   "who": "P2",
+   "customer": "P2",
+   "tx": 1,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [
+    [
+     "Cappuccino",
+     1
+    ],
+    [
+     "Tiramisu",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Matcha Latte",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Cheesecake",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Chicken Sandwich",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Americano",
+     1
+    ],
+    [
+     "Chocolate",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 2,
+   "who": "P3",
+   "customer": "P3",
+   "tx": 1,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [
+    [
+     "Cheesecake",
+     1
+    ],
+    [
+     "Matcha Latte",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Cappuccino",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Americano",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Chicken Sandwich",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Matcha Latte",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 2,
+   "who": "P4",
+   "customer": "P4",
+   "tx": 1,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [
+    [
+     "Chicken Sandwich",
+     1
+    ],
+    [
+     "Matcha Latte",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Cappuccino",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Americano",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Cheesecake",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Americano",
+     1
+    ],
+    [
+     "Chocolate",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 3,
+   "who": "P1",
+   "customer": "P1",
+   "tx": 2,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [
+    [
+     "Cappuccino",
+     2
+    ],
+    [
+     "Croissant",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Matcha Latte",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Americano",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Chocolate",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Cappuccino",
+     1
+    ],
+    [
+     "Croissant",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 3,
+   "who": "P2",
+   "customer": "P2",
+   "tx": 2,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [
+    [
+     "Americano",
+     1
+    ],
+    [
+     "Cappuccino",
+     1
+    ],
+    [
+     "Chocolate",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Matcha Latte",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Croissant",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Cheesecake",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Cappuccino",
+     1
+    ],
+    [
+     "Tiramisu",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 3,
+   "who": "P3",
+   "customer": "P3",
+   "tx": 2,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [
+    [
+     "Matcha Latte",
+     2
+    ],
+    [
+     "Cheesecake",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Cappuccino",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Americano",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Chocolate",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Matcha Latte",
+     1
+    ],
+    [
+     "Cheesecake",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 3,
+   "who": "P4",
+   "customer": "P4",
+   "tx": 2,
+   "loyal": false,
+   "strategy": "COLD_START_POPULARITY",
+   "favorites": [
+    [
+     "Americano",
+     1
+    ],
+    [
+     "Chicken Sandwich",
+     1
+    ],
+    [
+     "Chocolate",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Cappuccino",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Cheesecake",
+     0,
+     "Terlaris 30 hari terakhir"
+    ],
+    [
+     "Croissant",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Matcha Latte",
+     1
+    ],
+    [
+     "Chocolate",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 4,
+   "who": "P1",
+   "customer": "P1",
+   "tx": 3,
+   "loyal": false,
+   "strategy": "COLLABORATIVE_FILTERING",
+   "favorites": [
+    [
+     "Cappuccino",
+     3
+    ],
+    [
+     "Croissant",
+     2
+    ]
+   ],
+   "rec": [
+    [
+     "Tiramisu",
+     0.347,
+     "Sering dibeli bersama Cappuccino"
+    ],
+    [
+     "Americano",
+     0.245,
+     "Sering dibeli bersama Cappuccino"
+    ],
+    [
+     "Chocolate",
+     0.185,
+     "Sering dibeli bersama Cappuccino"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Tiramisu",
+     1
+    ]
+   ],
+   "discover_if_loyal": [
+    [
+     "Cheesecake",
+     0.155,
+     "Belum pernah dicoba · kategori baru"
+    ],
+    [
+     "Cafe Latte",
+     0.4,
+     "Belum pernah dicoba"
+    ],
+    [
+     "Mocha",
+     0.4,
+     "Belum pernah dicoba"
+    ]
+   ]
+  },
+  {
+   "round": 4,
+   "who": "P2",
+   "customer": "P2",
+   "tx": 3,
+   "loyal": false,
+   "strategy": "COLLABORATIVE_FILTERING",
+   "favorites": [
+    [
+     "Cappuccino",
+     2
+    ],
+    [
+     "Tiramisu",
+     2
+    ],
+    [
+     "Americano",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Croissant",
+     0.404,
+     "Sering dibeli bersama Cappuccino"
+    ],
+    [
+     "Chicken Sandwich",
+     0.3,
+     "Sering dibeli bersama Chocolate"
+    ],
+    [
+     "Matcha Latte",
+     0.187,
+     "Sering dibeli bersama Chocolate"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Croissant",
+     1
+    ]
+   ],
+   "discover_if_loyal": [
+    [
+     "Cafe Latte",
+     0.4,
+     "Belum pernah dicoba"
+    ],
+    [
+     "Mocha",
+     0.4,
+     "Belum pernah dicoba"
+    ],
+    [
+     "Cheesecake",
+     0.155,
+     "Belum pernah dicoba"
+    ]
+   ]
+  },
+  {
+   "round": 4,
+   "who": "P3",
+   "customer": "P3",
+   "tx": 3,
+   "loyal": false,
+   "strategy": "COLLABORATIVE_FILTERING",
+   "favorites": [
+    [
+     "Matcha Latte",
+     3
+    ],
+    [
+     "Cheesecake",
+     2
+    ]
+   ],
+   "rec": [
+    [
+     "Chicken Sandwich",
+     0.347,
+     "Sering dibeli bersama Matcha Latte"
+    ],
+    [
+     "Chocolate",
+     0.293,
+     "Sering dibeli bersama Matcha Latte"
+    ],
+    [
+     "Americano",
+     0.245,
+     "Sering dibeli bersama Matcha Latte"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Chicken Sandwich",
+     1
+    ]
+   ],
+   "discover_if_loyal": [
+    [
+     "Cafe Latte",
+     0.4,
+     "Belum pernah dicoba · kategori baru"
+    ],
+    [
+     "Croissant",
+     0.091,
+     "Belum pernah dicoba · kategori baru"
+    ],
+    [
+     "Mocha",
+     0.4,
+     "Belum pernah dicoba · kategori baru"
+    ]
+   ]
+  },
+  {
+   "round": 4,
+   "who": "P4",
+   "customer": "P4",
+   "tx": 3,
+   "loyal": false,
+   "strategy": "COLLABORATIVE_FILTERING",
+   "favorites": [
+    [
+     "Chocolate",
+     2
+    ],
+    [
+     "Matcha Latte",
+     2
+    ],
+    [
+     "Americano",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Cheesecake",
+     0.377,
+     "Sering dibeli bersama Matcha Latte"
+    ],
+    [
+     "Tiramisu",
+     0.254,
+     "Sering dibeli bersama Chocolate"
+    ],
+    [
+     "Cappuccino",
+     0.187,
+     "Sering dibeli bersama Chocolate"
+    ]
+   ],
+   "discover": [],
+   "order": [
+    [
+     "Cheesecake",
+     1
+    ]
+   ],
+   "discover_if_loyal": [
+    [
+     "Cafe Latte",
+     0.4,
+     "Belum pernah dicoba"
+    ],
+    [
+     "Mocha",
+     0.4,
+     "Belum pernah dicoba"
+    ],
+    [
+     "Croissant",
+     0.346,
+     "Belum pernah dicoba"
+    ]
+   ]
+  },
+  {
+   "round": 5,
+   "who": "P1",
+   "customer": "P1",
+   "tx": 4,
+   "loyal": true,
+   "strategy": "COLLABORATIVE_FILTERING",
+   "favorites": [
+    [
+     "Cappuccino",
+     3
+    ],
+    [
+     "Croissant",
+     2
+    ],
+    [
+     "Tiramisu",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Americano",
+     0.452,
+     "Sering dibeli bersama Cappuccino"
+    ],
+    [
+     "Chocolate",
+     0.341,
+     "Sering dibeli bersama Cappuccino"
+    ],
+    [
+     "Matcha Latte",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [
+    [
+     "Cafe Latte",
+     0.4,
+     "Belum pernah dicoba"
+    ],
+    [
+     "Mocha",
+     0.4,
+     "Belum pernah dicoba"
+    ],
+    [
+     "Chicken Sandwich",
+     0.155,
+     "Belum pernah dicoba"
+    ]
+   ],
+   "order": [
+    [
+     "Cafe Latte",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 5,
+   "who": "P2",
+   "customer": "P2",
+   "tx": 4,
+   "loyal": true,
+   "strategy": "COLLABORATIVE_FILTERING",
+   "favorites": [
+    [
+     "Cappuccino",
+     2
+    ],
+    [
+     "Tiramisu",
+     2
+    ],
+    [
+     "Americano",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Cafe Latte",
+     0.475,
+     "Sering dibeli bersama Cappuccino"
+    ],
+    [
+     "Chicken Sandwich",
+     0.178,
+     "Sering dibeli bersama Chocolate"
+    ],
+    [
+     "Matcha Latte",
+     0.156,
+     "Sering dibeli bersama Chocolate"
+    ]
+   ],
+   "discover": [
+    [
+     "Mocha",
+     0.4,
+     "Belum pernah dicoba"
+    ],
+    [
+     "Cheesecake",
+     0.26,
+     "Belum pernah dicoba"
+    ]
+   ],
+   "order": [
+    [
+     "Mocha",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 5,
+   "who": "P3",
+   "customer": "P3",
+   "tx": 4,
+   "loyal": true,
+   "strategy": "COLLABORATIVE_FILTERING",
+   "favorites": [
+    [
+     "Matcha Latte",
+     3
+    ],
+    [
+     "Cheesecake",
+     2
+    ],
+    [
+     "Chicken Sandwich",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Chocolate",
+     0.516,
+     "Sering dibeli bersama Matcha Latte"
+    ],
+    [
+     "Americano",
+     0.431,
+     "Sering dibeli bersama Matcha Latte"
+    ],
+    [
+     "Cappuccino",
+     0,
+     "Terlaris 30 hari terakhir"
+    ]
+   ],
+   "discover": [
+    [
+     "Cafe Latte",
+     0.245,
+     "Belum pernah dicoba · kategori baru"
+    ],
+    [
+     "Mocha",
+     0.245,
+     "Belum pernah dicoba · kategori baru"
+    ],
+    [
+     "Croissant",
+     0.091,
+     "Belum pernah dicoba"
+    ]
+   ],
+   "order": [
+    [
+     "Cafe Latte",
+     1
+    ]
+   ]
+  },
+  {
+   "round": 5,
+   "who": "P4",
+   "customer": "P4",
+   "tx": 4,
+   "loyal": true,
+   "strategy": "COLLABORATIVE_FILTERING",
+   "favorites": [
+    [
+     "Chocolate",
+     2
+    ],
+    [
+     "Matcha Latte",
+     2
+    ],
+    [
+     "Americano",
+     1
+    ]
+   ],
+   "rec": [
+    [
+     "Cafe Latte",
+     0.32,
+     "Sering dibeli bersama Matcha Latte"
+    ],
+    [
+     "Mocha",
+     0.252,
+     "Sering dibeli bersama Chocolate"
+    ],
+    [
+     "Tiramisu",
+     0.213,
+     "Sering dibeli bersama Chocolate"
+    ]
+   ],
+   "discover": [
+    [
+     "Croissant",
+     0.342,
+     "Belum pernah dicoba"
+    ],
+    [
+     "Cappuccino",
+     0.293,
+     "Belum pernah dicoba"
+    ]
+   ],
+   "order": [
+    [
+     "Croissant",
+     1
+    ]
+   ]
+  }
+ ]
+}
