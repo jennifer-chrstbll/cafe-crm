@@ -119,7 +119,7 @@ function Privacy({ s, save }: { s: AppSettings; save: (p: Partial<AppSettings>) 
   return (
     <Panel title={<div><h2 className="font-semibold">Retensi data wajah</h2><p className="text-xs text-muted-foreground">UU PDP No. 27/2022: data biometrik disimpan seperlunya.</p></div>} className="max-w-2xl">
       <div className="space-y-4">
-        <Field label="Hapus data wajah pelanggan yang tidak berkunjung selama (hari)" hint="7–730 hari. Profil dan riwayat belanja tetap ada.">
+        <Field label="Hapus data wajah pelanggan yang tidak berkunjung selama (hari)" hint="7–730 hari. Dihapus otomatis setiap hari pukul 02.00 WIB; tombol Hapus sekarang tidak perlu menunggu jadwal. Profil dan riwayat belanja tetap ada.">
           <Input inputMode="numeric" value={days} onChange={(e) => setDays(Number(e.target.value.replace(/\D/g, "")) || 0)} className="max-w-40" />
         </Field>
         {status.loading ? <ListSkeleton rows={1} avatar={false} /> : status.error ? <ErrorState message={status.error} /> : status.data && (
